@@ -173,11 +173,11 @@ a{color:var(--gold)}
 <div class="scrim" id="setScrim" role="dialog" aria-modal="true" aria-labelledby="setTitle">
   <div class="modal" style="max-width:520px">
     <h3 id="setTitle">Poster artwork</h3>
-    <p class="lead">Reelist pulls real poster art from TMDB. Paste a free API key to switch posters on — it stays in this browser only and is never sent anywhere except TMDB.</p>
+    <p class="lead">Reelist pulls real poster art from TMDB and works out of the box. You can optionally paste your own free API key to use instead — it stays in this browser only and is never sent anywhere except TMDB.</p>
     <div class="field">
       <label for="keyInput">TMDB API key (v3 auth)</label>
       <input id="keyInput" type="text" placeholder="e.g. 8a1b2c3d…" autocomplete="off" spellcheck="false">
-      <span class="hint">Get one at themoviedb.org → Settings → API. Without a key, Reelist shows styled title cards instead.</span>
+      <span class="hint">Optional — posters already work. To use your own key, get one at themoviedb.org → Settings → API.</span>
     </div>
     <div class="modalfoot">
       <span class="count" id="setStatus"></span>
@@ -252,7 +252,11 @@ function popular(){ return DATA.popular.map((id,i)=>({it:ITEM[id], rank:i+1, wr:
 /* ---------- TMDB posters ---------- */
 let POSTERS={}; try{ POSTERS=JSON.parse(store.get("reelist_posters")||"{}"); }catch(e){ POSTERS={}; }
 function savePosters(){ store.set("reelist_posters", JSON.stringify(POSTERS)); }
-function tmdbKey(){ return store.get("reelist_tmdb_key")||""; }
+/* Embedded free TMDB v3 key so posters work out of the box.
+   A v3 key is sent in the request URL anyway, so this exposes nothing extra.
+   Anyone can still override it with their own key via the settings panel. */
+const TMDB_KEY = "3a7812385ffa86f6aa251f91c35d8d03";
+function tmdbKey(){ return store.get("reelist_tmdb_key") || TMDB_KEY || ""; }
 const imgURL = path => "https://image.tmdb.org/t/p/w342"+path;
 async function fetchPoster(tmdb){
   if(tmdb==null) return null;
