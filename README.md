@@ -23,8 +23,9 @@ are fetched from TMDB at runtime — paste a TMDB v3 API key into the in-app
 [MovieLens Latest Small](https://grouplens.org/datasets/movielens/) — 610 users,
 9,742 movies, ~100,000 ratings.
 
-The dataset is **not committed** to this repo (see `.gitignore`). To reproduce,
-download the four CSVs into `data/raw/`. A verified mirror of the exact version used:
+The dataset is included in this repo under `ml-latest-small/`, redistributed
+under the MovieLens usage license (see `ml-latest-small/README.txt`), so the
+notebooks run without any extra download. The exact version used mirrors:
 
 ```
 https://raw.githubusercontent.com/smanihwr/ml-latest-small/master/
@@ -81,7 +82,7 @@ Movies_RECSYS_Demo/
 ├── 06_evaluation_summary.ipynb
 ├── reelist_demo.html              # interactive demo
 ├── Reelist_Project_Summary.pptx   # slide deck
-└── data/raw/                      # MovieLens CSVs (not committed)
+└── ml-latest-small/              # MovieLens CSVs + license (committed)
 ```
 
 ## Running the notebooks
