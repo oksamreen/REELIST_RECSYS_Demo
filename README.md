@@ -21,7 +21,8 @@ are fetched from TMDB at runtime — paste a TMDB v3 API key into the in-app
 ## Dataset
 
 [MovieLens Latest Small](https://grouplens.org/datasets/movielens/) — 610 users,
-9,742 movies, ~100,000 ratings.
+9,742 movies in the catalogue (9,724 actually rated, which is what the models
+operate over), ~100,000 ratings.
 
 The dataset is included in this repo under `ml-latest-small/`, redistributed
 under the MovieLens usage license (see `ml-latest-small/README.txt`), so the
